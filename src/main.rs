@@ -37,13 +37,13 @@ use crate::{
 
 #[derive(Parser, Debug)]
 struct Args {
-    /// json_file to load instead of loading the default from "resource/default_sheet.json"
+    /// json_file to load instead of loading the default from "classes/resources/default_sheet.json"
     #[arg(short, long)]
-    json_file: Option<String>, // Truly optional
+    json_file: Option<String>,
 
     /// The version of the app based on the git tag/version
     #[arg(short, long)]
-    version: bool, // Truly optional
+    version: bool,
 }
 
 #[allow(clippy::needless_late_init)]

@@ -95,63 +95,6 @@ impl SelectedTabBackGround {
     }
 }
 
-/*
-impl Widget for SelectedTableTab {
-    fn render(self, area: Rect, buf: &mut ratatui::prelude::Buffer) {
-        Tabs::new(
-            SelectedTableTab::iter().map(|x| Line::from(x.to_string()).fg(SECONDARY_COLOR).bold()),
-        )
-        .dividier(symbols::DOT)
-        .highlight_style(
-            Style::default()
-                .underlinded()
-                .underlied_color(HIGHLIGHTED_COLOR),
-        )
-        .padding(" ", "")
-        .selected(self as usize)
-        .block(Block::default().borders(Borders::LEFT))
-        .render(area, buf);
-    }
-}
-
-impl SelectedTabBackGround {
-    /// Return tab's name as a styled `Line`
-    fn title(self) -> Line<'static> {
-        format!("  {self}  ")
-            .fg(tailwind::SLATE.c200)
-            .bg(self.palette().c900)
-            .into()
-    }
-
-    fn render_tab_prof(self, area: Rect, buf: &mut Buffer) {
-        Paragraph::new("Proficiencies & Languages")
-            .block(self.block())
-            .render(area, buf);
-    }
-
-    fn render_tab_bg(self, area: Rect, buf: &mut Buffer) {
-        Paragraph::new("Background")
-            .block(self.block())
-            .render(area, buf);
-    }
-
-    /// A block surrounding the tab's content
-    fn block(self) -> Block<'static> {
-        Block::bordered()
-            .border_set(symbols::border::PROPORTIONAL_TALL)
-            .padding(Padding::horizontal(1))
-            .border_style(self.palette().c700)
-    }
-
-    const fn palette(self) -> tailwind::Palette {
-        match self {
-            Self::ProfLang => tailwind::BLUE,
-            Self::Background => tailwind::EMERALD,
-        }
-    }
-}
-*/
-
 fn render_stat(frame: &mut Frame, stat: StatView, area: ratatui::layout::Rect, app: &App) {
     let modifier_style = if stat.modifier >= 0 {
         Style::default().fg(app.text_color.get_primary_color())
@@ -531,10 +474,10 @@ fn draw_health(frame: &mut Frame, area: Rect, app: &App, view_state: &mut ViewSt
         let rest_control = Layout::default()
             .direction(Direction::Horizontal)
             .constraints([
-                Constraint::Percentage(25),
-                Constraint::Percentage(25),
-                Constraint::Percentage(25),
-                Constraint::Percentage(25),
+                Constraint::Percentage(25), // Short Rest?
+                Constraint::Percentage(25), // Spacer
+                Constraint::Percentage(25), // Spacer
+                Constraint::Percentage(25), // Long Rest?
             ])
             .split(hp_rows[3]);
 
